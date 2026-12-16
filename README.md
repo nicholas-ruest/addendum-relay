@@ -4,14 +4,14 @@
 
 An addendum can move a closing time, extend a pricing-validity promise, or tighten an incident commitment. Addendum Relay turns those observed changes into an interactive impact constellation, then uses a bounded correlation-aware detector route to order an evidence-backed set of draft answers for review. Invalid imports preserve the last accepted workspace. All tender data stays in the browser.
 
-> Current status: production-shaped local build. Publication, hosted CI, and the public demo are separate gates and are not implied by this README.
+> Public release: [source repository](https://github.com/nicholas-ruest/addendum-relay) · [live demo](https://nicholas-ruest.github.io/addendum-relay/). Pages deploys only after exact-SHA validation succeeds.
 
 ## Enterprise-company integrations
 
 | Official project | Maintainer | License | Pinned release and exact revision | Concrete role | Executed location | Success / rejection path | Capability lost if removed |
 |---|---|---|---|---|---|---|---|
 | [Meta Lexical](https://github.com/meta/lexical) | Meta | MIT | `0.54.0` / `25b882554ddecda9f7834ba5395b0c3f28e72bcd` | Reliable block-addressed answer editing, selection, and browser reconciliation | `web/src/main.ts`, Rust mirror in `crates/lexical-contract` | Edit/accept/reload journey; duplicate block IDs reject | Routed answers could not be safely edited with stable identity |
-| [Apache ECharts](https://github.com/apache/echarts) | Apache Software Foundation | Apache-2.0 | `6.1.0` / `c5a48f5f97d23e5379720870b8444cd05b50ffb4` | Interactive force-directed impact constellation with adjacency focus | `web/src/main.ts`, typed projection in `crates/echarts-contract` | Graph renders in desktop/mobile; duplicate nodes deduplicate | The primary explainable relationship view disappears |
+| [Apache ECharts](https://github.com/apache/echarts) | Apache Software Foundation | Apache-2.0 | `6.1.0` / `c5a48f5f97d23e5379720870b8444cd05b50ffb4` | Interactive deterministic impact constellation with adjacency focus | `web/src/main.ts`, typed projection in `crates/echarts-contract` | Graph renders in desktop/mobile; duplicate nodes deduplicate | The primary explainable relationship view disappears |
 | [Mozilla Readability](https://github.com/mozilla/readability) | Mozilla | Apache-2.0 | `0.6.0` / `04fd32f72b448c12b02ba6c40928b67e510bac49` | Removes saved-page chrome before addendum text enters Rust | `web/src/main.ts`, boundary in `crates/html-boundary` | Substantive HTML accepts; empty/script/oversize output rejects | Saved procurement pages cannot become bounded change statements |
 
 ## Official Ruvnet integrations
@@ -112,7 +112,7 @@ Opportunity, Evidence, Requirements, Answers, Addenda, Impact, Routing, Review, 
 - 25 consequential accepted ADRs: [`docs/adr-inventory.json`](docs/adr-inventory.json)
 - 10 implemented bounded contexts: [`docs/ddd-inventory.json`](docs/ddd-inventory.json)
 - 4 original animated accessible SVG explainers in `assets/`
-- 3 production browser journeys across desktop and mobile projects
+- 6 production browser journeys across desktop and mobile projects (12 executions)
 
 User-outcome traceability:
 
@@ -139,7 +139,7 @@ npm ci
 npm run dev
 ```
 
-The complete gate formats and lints Rust, runs all-feature tests, release/docs/package checks, forbids unsafe code, runs RustSec when available, verifies the benchmark, freezes npm installation, rebuilds WASM, runs strict typecheck/lint/unit/build/audit, validates contracts/inventories/SVG animation/license/language ownership, and executes the three desktop/mobile browser journeys.
+The complete gate formats and lints Rust, runs all-feature tests, release/docs/package checks, forbids unsafe code, runs RustSec when available, verifies the benchmark, freezes npm installation, rebuilds WASM, runs strict typecheck/lint/unit/build/audit, validates contracts/inventories/SVG animation/license/language ownership, and executes the six journeys in both desktop and mobile projects.
 
 ## Privacy, security, and recovery
 
