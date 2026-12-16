@@ -1,0 +1,10 @@
+/target
+/web/node_modules
+/web/dist
+/web/pkg
+/web/test-results
+/web/playwright-report
+/evidence/logs/candidate-sha.txt
+/evidence/logs/worktree-status.txt
+.DS_Store
+

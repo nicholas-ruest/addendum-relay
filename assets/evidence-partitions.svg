@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" role="img" aria-labelledby="title desc">
+  <title id="title">Frozen and live evidence partitions</title><desc id="desc">Frozen solicitation evidence and live clarifications flow through separate lanes and meet only at an explained impact edge.</desc>
+  <rect width="800" height="260" rx="24" fill="#101713"/><text x="38" y="42" font-family="system-ui" font-weight="800" fill="#f6f2e8">Evidence stays in its lane</text>
+  <g font-family="system-ui" font-weight="700"><text x="55" y="100" fill="#80d6b2">FROZEN SOLICITATION</text><text x="55" y="180" fill="#f4b860">LIVE CLARIFICATION</text></g>
+  <path d="M230 94 H585" stroke="#80d6b2" stroke-width="12" stroke-linecap="round"/><path d="M230 174 H585" stroke="#f4b860" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="260" cy="94" r="9" fill="#fff"><animate attributeName="cx" values="260;560;260" dur="3.5s" repeatCount="indefinite"/></circle><circle cx="260" cy="174" r="9" fill="#fff"><animate attributeName="cx" values="260;560;260" begin=".7s" dur="3.5s" repeatCount="indefinite"/></circle>
+  <path d="M585 94 C650 94 650 134 700 134M585 174C650 174 650 134 700 134" fill="none" stroke="#6f8778" stroke-width="5"/><circle cx="716" cy="134" r="42" fill="#24382c" stroke="#a9d7bf" stroke-width="3"><animate attributeName="r" values="39;44;39" dur="2.2s" repeatCount="indefinite"/></circle><text x="716" y="139" text-anchor="middle" font-family="system-ui" font-weight="800" fill="#f6f2e8">IMPACT</text>
+</svg>

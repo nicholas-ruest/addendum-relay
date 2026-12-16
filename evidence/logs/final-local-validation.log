@@ -1,0 +1,1207 @@
++++ dirname ./scripts/validate.sh
+++ cd ./scripts/..
+++ pwd
++ repo_root=/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay
++ cd /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay
++ mkdir -p evidence/screenshots evidence/logs
++ jq -e 'length >= 20 and all(.[]; (.crate|length)>0 and (.responsibility|length)>15 and (.test|length)>0)' docs/crate-inventory.json
++ jq -e 'length >= 25 and all(.[]; (.id|test("^ADR-[0-9]{4}$")) and (.file|length)>0)' docs/adr-inventory.json
++ jq -e 'length >= 10 and all(.[]; (.aggregate|length)>0 and (.invariants|length)>0 and (.events|length)>0 and (.ports|length)>0 and (.anti_corruption|length)>0 and (.crates|length)>0)' docs/ddd-inventory.json
++ IFS=
++ read -r crate
+++ jq -r '.[].crate' docs/crate-inventory.json
++ test -f crates/contract-model/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/opportunity-context/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/requirement-context/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/evidence-context/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/addendum-context/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/answer-context/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/impact-context/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/review-context/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/portfolio-context/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/receipt-context/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/snapshot-context/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/conformal-calibration/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/factor-route/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/text-fingerprint/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/html-boundary/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/lexical-contract/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/echarts-contract/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/rulake-adapter/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/agentdb-adapter/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/fact-adapter/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/application/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/wasm-api/Cargo.toml
++ IFS=
++ read -r crate
++ test -f crates/benchmark-cli/Cargo.toml
++ IFS=
++ read -r crate
++ IFS=
++ read -r adr
+++ jq -r '.[].file' docs/adr-inventory.json
++ test -f docs/adrs/0001-local-first-boundary.md
++ grep -q '^Status: Accepted$' docs/adrs/0001-local-first-boundary.md
++ grep -q '^## Context$' docs/adrs/0001-local-first-boundary.md
++ grep -q '^## Alternatives$' docs/adrs/0001-local-first-boundary.md
++ grep -q '^## Decision$' docs/adrs/0001-local-first-boundary.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0001-local-first-boundary.md
++ grep -q '^## Validation evidence$' docs/adrs/0001-local-first-boundary.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0002-rust-domain-ownership.md
++ grep -q '^Status: Accepted$' docs/adrs/0002-rust-domain-ownership.md
++ grep -q '^## Context$' docs/adrs/0002-rust-domain-ownership.md
++ grep -q '^## Alternatives$' docs/adrs/0002-rust-domain-ownership.md
++ grep -q '^## Decision$' docs/adrs/0002-rust-domain-ownership.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0002-rust-domain-ownership.md
++ grep -q '^## Validation evidence$' docs/adrs/0002-rust-domain-ownership.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0003-ten-context-map.md
++ grep -q '^Status: Accepted$' docs/adrs/0003-ten-context-map.md
++ grep -q '^## Context$' docs/adrs/0003-ten-context-map.md
++ grep -q '^## Alternatives$' docs/adrs/0003-ten-context-map.md
++ grep -q '^## Decision$' docs/adrs/0003-ten-context-map.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0003-ten-context-map.md
++ grep -q '^## Validation evidence$' docs/adrs/0003-ten-context-map.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0004-observed-authored-inferred-predicted.md
++ grep -q '^Status: Accepted$' docs/adrs/0004-observed-authored-inferred-predicted.md
++ grep -q '^## Context$' docs/adrs/0004-observed-authored-inferred-predicted.md
++ grep -q '^## Alternatives$' docs/adrs/0004-observed-authored-inferred-predicted.md
++ grep -q '^## Decision$' docs/adrs/0004-observed-authored-inferred-predicted.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0004-observed-authored-inferred-predicted.md
++ grep -q '^## Validation evidence$' docs/adrs/0004-observed-authored-inferred-predicted.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0005-readability-boundary.md
++ grep -q '^Status: Accepted$' docs/adrs/0005-readability-boundary.md
++ grep -q '^## Context$' docs/adrs/0005-readability-boundary.md
++ grep -q '^## Alternatives$' docs/adrs/0005-readability-boundary.md
++ grep -q '^## Decision$' docs/adrs/0005-readability-boundary.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0005-readability-boundary.md
++ grep -q '^## Validation evidence$' docs/adrs/0005-readability-boundary.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0006-stable-answer-blocks.md
++ grep -q '^Status: Accepted$' docs/adrs/0006-stable-answer-blocks.md
++ grep -q '^## Context$' docs/adrs/0006-stable-answer-blocks.md
++ grep -q '^## Alternatives$' docs/adrs/0006-stable-answer-blocks.md
++ grep -q '^## Decision$' docs/adrs/0006-stable-answer-blocks.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0006-stable-answer-blocks.md
++ grep -q '^## Validation evidence$' docs/adrs/0006-stable-answer-blocks.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0007-impact-constellation.md
++ grep -q '^Status: Accepted$' docs/adrs/0007-impact-constellation.md
++ grep -q '^## Context$' docs/adrs/0007-impact-constellation.md
++ grep -q '^## Alternatives$' docs/adrs/0007-impact-constellation.md
++ grep -q '^## Decision$' docs/adrs/0007-impact-constellation.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0007-impact-constellation.md
++ grep -q '^## Validation evidence$' docs/adrs/0007-impact-constellation.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0008-token-impact-baseline.md
++ grep -q '^Status: Accepted$' docs/adrs/0008-token-impact-baseline.md
++ grep -q '^## Context$' docs/adrs/0008-token-impact-baseline.md
++ grep -q '^## Alternatives$' docs/adrs/0008-token-impact-baseline.md
++ grep -q '^## Decision$' docs/adrs/0008-token-impact-baseline.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0008-token-impact-baseline.md
++ grep -q '^## Validation evidence$' docs/adrs/0008-token-impact-baseline.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0009-factorroute-adaptation.md
++ grep -q '^Status: Accepted$' docs/adrs/0009-factorroute-adaptation.md
++ grep -q '^## Context$' docs/adrs/0009-factorroute-adaptation.md
++ grep -q '^## Alternatives$' docs/adrs/0009-factorroute-adaptation.md
++ grep -q '^## Decision$' docs/adrs/0009-factorroute-adaptation.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0009-factorroute-adaptation.md
++ grep -q '^## Validation evidence$' docs/adrs/0009-factorroute-adaptation.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0010-split-conformal-adjustment.md
++ grep -q '^Status: Accepted$' docs/adrs/0010-split-conformal-adjustment.md
++ grep -q '^## Context$' docs/adrs/0010-split-conformal-adjustment.md
++ grep -q '^## Alternatives$' docs/adrs/0010-split-conformal-adjustment.md
++ grep -q '^## Decision$' docs/adrs/0010-split-conformal-adjustment.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0010-split-conformal-adjustment.md
++ grep -q '^## Validation evidence$' docs/adrs/0010-split-conformal-adjustment.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0011-rulake-coherence.md
++ grep -q '^Status: Accepted$' docs/adrs/0011-rulake-coherence.md
++ grep -q '^## Context$' docs/adrs/0011-rulake-coherence.md
++ grep -q '^## Alternatives$' docs/adrs/0011-rulake-coherence.md
++ grep -q '^## Decision$' docs/adrs/0011-rulake-coherence.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0011-rulake-coherence.md
++ grep -q '^## Validation evidence$' docs/adrs/0011-rulake-coherence.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0012-agentdb-advisory-prior.md
++ grep -q '^Status: Accepted$' docs/adrs/0012-agentdb-advisory-prior.md
++ grep -q '^## Context$' docs/adrs/0012-agentdb-advisory-prior.md
++ grep -q '^## Alternatives$' docs/adrs/0012-agentdb-advisory-prior.md
++ grep -q '^## Decision$' docs/adrs/0012-agentdb-advisory-prior.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0012-agentdb-advisory-prior.md
++ grep -q '^## Validation evidence$' docs/adrs/0012-agentdb-advisory-prior.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0013-fact-partitions.md
++ grep -q '^Status: Accepted$' docs/adrs/0013-fact-partitions.md
++ grep -q '^## Context$' docs/adrs/0013-fact-partitions.md
++ grep -q '^## Alternatives$' docs/adrs/0013-fact-partitions.md
++ grep -q '^## Decision$' docs/adrs/0013-fact-partitions.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0013-fact-partitions.md
++ grep -q '^## Validation evidence$' docs/adrs/0013-fact-partitions.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0014-non-destructive-revisions.md
++ grep -q '^Status: Accepted$' docs/adrs/0014-non-destructive-revisions.md
++ grep -q '^## Context$' docs/adrs/0014-non-destructive-revisions.md
++ grep -q '^## Alternatives$' docs/adrs/0014-non-destructive-revisions.md
++ grep -q '^## Decision$' docs/adrs/0014-non-destructive-revisions.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0014-non-destructive-revisions.md
++ grep -q '^## Validation evidence$' docs/adrs/0014-non-destructive-revisions.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0015-accepted-state-preservation.md
++ grep -q '^Status: Accepted$' docs/adrs/0015-accepted-state-preservation.md
++ grep -q '^## Context$' docs/adrs/0015-accepted-state-preservation.md
++ grep -q '^## Alternatives$' docs/adrs/0015-accepted-state-preservation.md
++ grep -q '^## Decision$' docs/adrs/0015-accepted-state-preservation.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0015-accepted-state-preservation.md
++ grep -q '^## Validation evidence$' docs/adrs/0015-accepted-state-preservation.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0016-versioned-snapshots.md
++ grep -q '^Status: Accepted$' docs/adrs/0016-versioned-snapshots.md
++ grep -q '^## Context$' docs/adrs/0016-versioned-snapshots.md
++ grep -q '^## Alternatives$' docs/adrs/0016-versioned-snapshots.md
++ grep -q '^## Decision$' docs/adrs/0016-versioned-snapshots.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0016-versioned-snapshots.md
++ grep -q '^## Validation evidence$' docs/adrs/0016-versioned-snapshots.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0017-deterministic-receipts.md
++ grep -q '^Status: Accepted$' docs/adrs/0017-deterministic-receipts.md
++ grep -q '^## Context$' docs/adrs/0017-deterministic-receipts.md
++ grep -q '^## Alternatives$' docs/adrs/0017-deterministic-receipts.md
++ grep -q '^## Decision$' docs/adrs/0017-deterministic-receipts.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0017-deterministic-receipts.md
++ grep -q '^## Validation evidence$' docs/adrs/0017-deterministic-receipts.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0018-explicit-abstention.md
++ grep -q '^Status: Accepted$' docs/adrs/0018-explicit-abstention.md
++ grep -q '^## Context$' docs/adrs/0018-explicit-abstention.md
++ grep -q '^## Alternatives$' docs/adrs/0018-explicit-abstention.md
++ grep -q '^## Decision$' docs/adrs/0018-explicit-abstention.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0018-explicit-abstention.md
++ grep -q '^## Validation evidence$' docs/adrs/0018-explicit-abstention.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0019-bounded-inputs.md
++ grep -q '^Status: Accepted$' docs/adrs/0019-bounded-inputs.md
++ grep -q '^## Context$' docs/adrs/0019-bounded-inputs.md
++ grep -q '^## Alternatives$' docs/adrs/0019-bounded-inputs.md
++ grep -q '^## Decision$' docs/adrs/0019-bounded-inputs.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0019-bounded-inputs.md
++ grep -q '^## Validation evidence$' docs/adrs/0019-bounded-inputs.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0020-no-typescript-fallback.md
++ grep -q '^Status: Accepted$' docs/adrs/0020-no-typescript-fallback.md
++ grep -q '^## Context$' docs/adrs/0020-no-typescript-fallback.md
++ grep -q '^## Alternatives$' docs/adrs/0020-no-typescript-fallback.md
++ grep -q '^## Decision$' docs/adrs/0020-no-typescript-fallback.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0020-no-typescript-fallback.md
++ grep -q '^## Validation evidence$' docs/adrs/0020-no-typescript-fallback.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0021-accessible-motion.md
++ grep -q '^Status: Accepted$' docs/adrs/0021-accessible-motion.md
++ grep -q '^## Context$' docs/adrs/0021-accessible-motion.md
++ grep -q '^## Alternatives$' docs/adrs/0021-accessible-motion.md
++ grep -q '^## Decision$' docs/adrs/0021-accessible-motion.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0021-accessible-motion.md
++ grep -q '^## Validation evidence$' docs/adrs/0021-accessible-motion.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0022-mit-release.md
++ grep -q '^Status: Accepted$' docs/adrs/0022-mit-release.md
++ grep -q '^## Context$' docs/adrs/0022-mit-release.md
++ grep -q '^## Alternatives$' docs/adrs/0022-mit-release.md
++ grep -q '^## Decision$' docs/adrs/0022-mit-release.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0022-mit-release.md
++ grep -q '^## Validation evidence$' docs/adrs/0022-mit-release.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0023-fixed-validation-command.md
++ grep -q '^Status: Accepted$' docs/adrs/0023-fixed-validation-command.md
++ grep -q '^## Context$' docs/adrs/0023-fixed-validation-command.md
++ grep -q '^## Alternatives$' docs/adrs/0023-fixed-validation-command.md
++ grep -q '^## Decision$' docs/adrs/0023-fixed-validation-command.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0023-fixed-validation-command.md
++ grep -q '^## Validation evidence$' docs/adrs/0023-fixed-validation-command.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0024-public-pages-deployment.md
++ grep -q '^Status: Accepted$' docs/adrs/0024-public-pages-deployment.md
++ grep -q '^## Context$' docs/adrs/0024-public-pages-deployment.md
++ grep -q '^## Alternatives$' docs/adrs/0024-public-pages-deployment.md
++ grep -q '^## Decision$' docs/adrs/0024-public-pages-deployment.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0024-public-pages-deployment.md
++ grep -q '^## Validation evidence$' docs/adrs/0024-public-pages-deployment.md
++ IFS=
++ read -r adr
++ test -f docs/adrs/0025-bounded-novelty-claims.md
++ grep -q '^Status: Accepted$' docs/adrs/0025-bounded-novelty-claims.md
++ grep -q '^## Context$' docs/adrs/0025-bounded-novelty-claims.md
++ grep -q '^## Alternatives$' docs/adrs/0025-bounded-novelty-claims.md
++ grep -q '^## Decision$' docs/adrs/0025-bounded-novelty-claims.md
++ grep -q '^## Tradeoffs and consequences$' docs/adrs/0025-bounded-novelty-claims.md
++ grep -q '^## Validation evidence$' docs/adrs/0025-bounded-novelty-claims.md
++ IFS=
++ read -r adr
+++ find assets -maxdepth 1 -name '*.svg'
+++ wc -l
+++ tr -d ' '
++ test 4 -ge 4
++ for svg in 'assets/*.svg'
++ xmllint --noout assets/evidence-partitions.svg
++ grep -Eq '<animate|<animateMotion|<animateTransform' assets/evidence-partitions.svg
++ grep -q '<title' assets/evidence-partitions.svg
++ grep -q '<desc' assets/evidence-partitions.svg
++ for svg in 'assets/*.svg'
++ xmllint --noout assets/factor-route.svg
++ grep -Eq '<animate|<animateMotion|<animateTransform' assets/factor-route.svg
++ grep -q '<title' assets/factor-route.svg
++ grep -q '<desc' assets/factor-route.svg
++ for svg in 'assets/*.svg'
++ xmllint --noout assets/impact-wave.svg
++ grep -Eq '<animate|<animateMotion|<animateTransform' assets/impact-wave.svg
++ grep -q '<title' assets/impact-wave.svg
++ grep -q '<desc' assets/impact-wave.svg
++ for svg in 'assets/*.svg'
++ xmllint --noout assets/state-preserve.svg
++ grep -Eq '<animate|<animateMotion|<animateTransform' assets/state-preserve.svg
++ grep -q '<title' assets/state-preserve.svg
++ grep -q '<desc' assets/state-preserve.svg
++ grep -q '^MIT License$' LICENSE
+++ find web/src -type f -name '*.js'
+++ wc -l
+++ tr -d ' '
++ test 0 -eq 0
++ grep -q '"license": "MIT"' web/package.json
++ grep -q 'license.workspace = true' crates/wasm-api/Cargo.toml
++ cargo fmt --all -- --check
++ cargo clippy --workspace --all-targets --all-features -- -D warnings
+    Checking factor-route v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/factor-route)
+    Checking application v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/application)
+    Checking benchmark-cli v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/benchmark-cli)
+    Checking wasm-api v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/wasm-api)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.47s
++ cargo test --workspace --all-features
+   Compiling factor-route v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/factor-route)
+   Compiling application v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/application)
+   Compiling benchmark-cli v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/benchmark-cli)
+   Compiling wasm-api v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/wasm-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.65s
+     Running unittests src/lib.rs (target/debug/deps/addendum_context-9cb6c703f811e1a4)
+
+running 1 test
+test tests::accepts_timestamped_change ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/agentdb_adapter-19c13fba4b05f0b4)
+
+running 1 test
+test tests::retrieval_is_advisory_and_ranked ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/answer_context-21d003fa9c6d32b6)
+
+running 1 test
+test tests::revision_keeps_prior_text ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/application-646953ad9c86e823)
+
+running 8 tests
+test tests::invalid_snapshot_does_not_produce_state ... ok
+test tests::stale_rulake_lease_rejects_production_analysis ... ok
+test tests::fact_collision_rejects_live_overwrite_of_frozen_evidence ... ok
+test tests::seed_route_is_supported_and_receipted ... ok
+test tests::revision_retains_workspace_and_changes_receipt ... ok
+test tests::snapshot_roundtrip_preserves_revision_history_and_completion ... ok
+test tests::agentdb_episode_changes_the_production_risk_score ... ok
+test tests::accepted_import_refreshes_coherence_facts_and_review_epoch ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running unittests src/main.rs (target/debug/deps/benchmark_cli-880adfc6bf5bc56f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/conformal_calibration-7dbb8994946d603e)
+
+running 1 test
+test tests::rank_is_finite_sample_correct ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/contract_model-ed35aecca1c86145)
+
+running 1 test
+test tests::provenance_serializes_as_declared ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/echarts_contract-f3d34b0fc1351718)
+
+running 1 test
+test tests::projection_deduplicates_nodes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/evidence_context-a1a76cdd6f558393)
+
+running 1 test
+test tests::partitions_are_explicit ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/fact_adapter-a93170ce0652eece)
+
+running 1 test
+test tests::live_cannot_replace_frozen ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/factor_route-19ba5f574b0213f1)
+
+running 7 tests
+test tests::clayton_link_preserves_margin_numerically ... ok
+test tests::factor_and_independence_orders_are_observably_different ... ok
+test tests::complementary_order_uses_joint_increment ... ok
+test tests::lg_and_entry_weight_calibration_issue_nested_route ... ok
+test tests::exact_entry_weight_selects_the_declared_depth ... ok
+test tests::case_calibration_uses_each_cases_own_order ... ok
+test tests::calibration_is_the_exact_finite_sample_order_statistic ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests src/lib.rs (target/debug/deps/html_boundary-bb561abf6bc31781)
+
+running 1 test
+test tests::script_payload_is_rejected ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/impact_context-d73f0e78c89b8620)
+
+running 1 test
+test tests::edge_explains_shared_terms ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lexical_contract-36949988afb559ba)
+
+running 1 test
+test tests::duplicate_block_ids_fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/opportunity_context-72db4140d28505ae)
+
+running 1 test
+test tests::rejects_empty_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/portfolio_context-6cc71b68be4b8517)
+
+running 1 test
+test tests::empty_title_fails_before_state_replace ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/receipt_context-2706b825e48b988c)
+
+running 1 test
+test tests::receipts_are_deterministic ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/requirement_context-30eb3f4267ca4c39)
+
+running 1 test
+test tests::accepts_one_bounded_requirement ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/review_context-0630cb40743b787f)
+
+running 1 test
+test tests::completion_requires_receipt ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/rulake_adapter-d5416c41ecf7f2ab)
+
+running 1 test
+test tests::stale_epoch_is_rejected ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/snapshot_context-3f97393412f8ede6)
+
+running 1 test
+test tests::malformed_import_is_rejected ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/text_fingerprint-ab667802ac340ae0)
+
+running 1 test
+test tests::whitespace_does_not_change_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/wasm_api-083ff96dda86fae9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests addendum_context
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agentdb_adapter
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests answer_context
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests application
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests conformal_calibration
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests contract_model
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests echarts_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests evidence_context
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fact_adapter
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests factor_route
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests html_boundary
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests impact_context
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lexical_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests opportunity_context
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests portfolio_context
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests receipt_context
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests requirement_context
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests review_context
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rulake_adapter
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests snapshot_context
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests text_fingerprint
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests wasm_api
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
++ cargo build --workspace --all-features --release
+   Compiling factor-route v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/factor-route)
+   Compiling application v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/application)
+   Compiling benchmark-cli v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/benchmark-cli)
+   Compiling wasm-api v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/wasm-api)
+    Finished `release` profile [optimized] target(s) in 1.14s
++ RUSTDOCFLAGS='-D warnings'
++ cargo doc --workspace --all-features --no-deps
+    Checking factor-route v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/factor-route)
+ Documenting factor-route v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/factor-route)
+    Checking application v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/application)
+ Documenting benchmark-cli v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/benchmark-cli)
+ Documenting application v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/application)
+ Documenting wasm-api v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/wasm-api)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.41s
+   Generated /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/target/doc/addendum_context/index.html and 22 other files
++ cargo package --workspace --allow-dirty --no-verify
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging contract-model v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/contract-model)
+    Updating crates.io index
+    Packaged 4 files, 9.5KiB (3.3KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging addendum-context v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/addendum-context)
+    Updating crates.io index
+    Packaged 4 files, 4.8KiB (2.0KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging agentdb-adapter v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/agentdb-adapter)
+    Updating crates.io index
+    Packaged 4 files, 4.2KiB (1.9KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging answer-context v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/answer-context)
+    Updating crates.io index
+    Packaged 4 files, 5.0KiB (2.1KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging conformal-calibration v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/conformal-calibration)
+    Updating crates.io index
+    Packaged 4 files, 3.8KiB (1.8KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging echarts-contract v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/echarts-contract)
+    Updating crates.io index
+    Packaged 4 files, 5.2KiB (2.1KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging evidence-context v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/evidence-context)
+    Updating crates.io index
+    Packaged 4 files, 7.0KiB (2.7KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging fact-adapter v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/fact-adapter)
+    Updating crates.io index
+    Packaged 4 files, 5.0KiB (2.1KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging factor-route v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/factor-route)
+    Updating crates.io index
+    Packaged 4 files, 20.8KiB (5.4KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging html-boundary v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/html-boundary)
+    Updating crates.io index
+    Packaged 4 files, 3.5KiB (1.7KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging impact-context v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/impact-context)
+    Updating crates.io index
+    Packaged 4 files, 5.0KiB (2.1KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging lexical-contract v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/lexical-contract)
+    Updating crates.io index
+    Packaged 4 files, 4.6KiB (2.0KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging opportunity-context v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/opportunity-context)
+    Updating crates.io index
+    Packaged 4 files, 3.9KiB (1.8KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging requirement-context v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/requirement-context)
+    Updating crates.io index
+    Packaged 4 files, 5.3KiB (2.2KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging portfolio-context v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/portfolio-context)
+    Updating crates.io index
+    Packaged 4 files, 6.3KiB (2.4KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging receipt-context v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/receipt-context)
+    Updating crates.io index
+    Packaged 4 files, 6.5KiB (2.5KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging review-context v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/review-context)
+    Updating crates.io index
+    Packaged 4 files, 4.8KiB (2.0KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging rulake-adapter v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/rulake-adapter)
+    Updating crates.io index
+    Packaged 4 files, 4.7KiB (2.0KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging snapshot-context v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/snapshot-context)
+    Updating crates.io index
+    Packaged 4 files, 6.2KiB (2.3KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging text-fingerprint v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/text-fingerprint)
+    Updating crates.io index
+    Packaged 4 files, 4.0KiB (1.8KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging application v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/application)
+    Updating crates.io index
+    Packaged 4 files, 35.8KiB (9.4KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging benchmark-cli v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/benchmark-cli)
+    Updating crates.io index
+    Packaged 4 files, 13.5KiB (4.0KiB compressed)
+warning: manifest has no description, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging wasm-api v0.1.0 (/Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/crates/wasm-api)
+    Updating crates.io index
+    Packaged 4 files, 18.1KiB (5.1KiB compressed)
+++ find target/package -maxdepth 1 -name '*.crate'
+++ wc -l
+++ tr -d ' '
++ test 23 -ge 20
++ command -v cargo-audit
++ cargo audit
+    Fetching advisory database from `https://github.com/RustSec/advisory-db.git`
+      Loaded 1651 security advisories (from /Users/nicholasruest/.cargo/advisory-db)
+    Updating crates.io index
+    Scanning Cargo.lock for vulnerabilities (59 crate dependencies)
++ rg -n 'unsafe[[:space:]]+(fn|trait|impl)|unsafe[[:space:]]*\{' crates --glob '*.rs'
++ cargo run --quiet -p benchmark-cli
++ jq -e '.calibration_fixtures == 12 and .held_out_fixtures == 36 and .candidate_recall >= 0.95 and .false_safe == 0 and .replay_mismatches == 0 and .minutes_reduction >= 0.20' evidence/frontier-benchmark.json
++ cd web
++ npm ci --verbose
+npm verbose cli /opt/homebrew/Cellar/node@22/22.23.2_1/bin/node /opt/homebrew/bin/npm
+npm info using npm@10.9.8
+npm info using node@v22.23.2
+npm verbose title npm ci
+npm verbose argv "ci" "--loglevel" "verbose"
+npm verbose logfile logs-max:10 dir:/Users/nicholasruest/.npm/_logs/2026-12-16T03_24_13_449Z-
+npm verbose logfile /Users/nicholasruest/.npm/_logs/2026-12-16T03_24_13_449Z-debug-0.log
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-win32-x64-msvc
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-win32-x64-gnu
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-win32-ia32-msvc
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-win32-arm64-msvc
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-openharmony-arm64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-openbsd-x64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-linux-x64-musl
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-linux-x64-gnu
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-linux-s390x-gnu
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-linux-riscv64-musl
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-linux-riscv64-gnu
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-linux-ppc64-musl
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-linux-ppc64-gnu
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-linux-loong64-musl
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-linux-loong64-gnu
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-linux-arm64-musl
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-linux-arm64-gnu
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-linux-arm-musleabihf
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-linux-arm-gnueabihf
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-freebsd-x64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-freebsd-arm64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-darwin-x64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-android-x64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-android-arm64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@rollup/rollup-android-arm-eabi
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/win32-x64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/win32-ia32
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/win32-arm64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/sunos-x64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/openharmony-arm64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/openbsd-x64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/openbsd-arm64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/netbsd-x64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/netbsd-arm64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/linux-x64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/linux-s390x
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/linux-riscv64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/linux-ppc64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/linux-mips64el
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/linux-loong64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/linux-ia32
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/linux-arm64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/linux-arm
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/freebsd-x64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/freebsd-arm64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/darwin-x64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/android-x64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/android-arm64
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/android-arm
+npm verbose reify failed optional dependency /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web/node_modules/@esbuild/aix-ppc64
+npm http cache zrender@https://registry.npmjs.org/zrender/-/zrender-6.1.0.tgz 0ms (cache hit)
+npm http cache yocto-queue@https://registry.npmjs.org/yocto-queue/-/yocto-queue-0.1.0.tgz 0ms (cache hit)
+npm http cache word-wrap@https://registry.npmjs.org/word-wrap/-/word-wrap-1.2.5.tgz 0ms (cache hit)
+npm http cache vitest@https://registry.npmjs.org/vitest/-/vitest-4.0.15.tgz 0ms (cache hit)
+npm http cache why-is-node-running@https://registry.npmjs.org/why-is-node-running/-/why-is-node-running-2.3.0.tgz 0ms (cache hit)
+npm http cache which@https://registry.npmjs.org/which/-/which-2.0.2.tgz 0ms (cache hit)
+npm http cache undici-types@https://registry.npmjs.org/undici-types/-/undici-types-7.16.0.tgz 0ms (cache hit)
+npm http cache uri-js@https://registry.npmjs.org/uri-js/-/uri-js-4.4.1.tgz 0ms (cache hit)
+npm http cache vite@https://registry.npmjs.org/vite/-/vite-7.2.7.tgz 0ms (cache hit)
+npm http cache typescript-eslint@https://registry.npmjs.org/typescript-eslint/-/typescript-eslint-8.48.1.tgz 0ms (cache hit)
+npm http cache type-check@https://registry.npmjs.org/type-check/-/type-check-0.4.0.tgz 0ms (cache hit)
+npm http cache tslib@https://registry.npmjs.org/tslib/-/tslib-2.3.0.tgz 0ms (cache hit)
+npm http cache tinyrainbow@https://registry.npmjs.org/tinyrainbow/-/tinyrainbow-3.2.1.tgz 0ms (cache hit)
+npm http cache tinyglobby@https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz 0ms (cache hit)
+npm http cache typescript@https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz 0ms (cache hit)
+npm http cache tinyexec@https://registry.npmjs.org/tinyexec/-/tinyexec-1.5.1.tgz 0ms (cache hit)
+npm http cache ts-api-utils@https://registry.npmjs.org/ts-api-utils/-/ts-api-utils-2.5.0.tgz 0ms (cache hit)
+npm http cache tinybench@https://registry.npmjs.org/tinybench/-/tinybench-2.9.0.tgz 0ms (cache hit)
+npm http cache strip-json-comments@https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-3.1.1.tgz 0ms (cache hit)
+npm http cache std-env@https://registry.npmjs.org/std-env/-/std-env-3.10.0.tgz 0ms (cache hit)
+npm http cache supports-color@https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz 0ms (cache hit)
+npm http cache stackback@https://registry.npmjs.org/stackback/-/stackback-0.0.2.tgz 0ms (cache hit)
+npm http cache source-map-js@https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz 0ms (cache hit)
+npm http cache siginfo@https://registry.npmjs.org/siginfo/-/siginfo-2.0.0.tgz 0ms (cache hit)
+npm http cache shebang-regex@https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz 0ms (cache hit)
+npm http cache semver@https://registry.npmjs.org/semver/-/semver-7.8.6.tgz 0ms (cache hit)
+npm http cache rollup@https://registry.npmjs.org/rollup/-/rollup-4.71.1.tgz 0ms (cache hit)
+npm http cache resolve-from@https://registry.npmjs.org/resolve-from/-/resolve-from-4.0.0.tgz 0ms (cache hit)
+npm http cache punycode@https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz 0ms (cache hit)
+npm http cache shebang-command@https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz 0ms (cache hit)
+npm http cache prelude-ls@https://registry.npmjs.org/prelude-ls/-/prelude-ls-1.2.1.tgz 0ms (cache hit)
+npm http cache playwright-core@https://registry.npmjs.org/playwright-core/-/playwright-core-1.57.0.tgz 0ms (cache hit)
+npm http cache picomatch@https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz 0ms (cache hit)
+npm http cache postcss@https://registry.npmjs.org/postcss/-/postcss-8.5.35.tgz 0ms (cache hit)
+npm http cache picocolors@https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz 0ms (cache hit)
+npm http cache path-key@https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz 0ms (cache hit)
+npm http cache path-exists@https://registry.npmjs.org/path-exists/-/path-exists-4.0.0.tgz 0ms (cache hit)
+npm http cache parent-module@https://registry.npmjs.org/parent-module/-/parent-module-1.0.1.tgz 0ms (cache hit)
+npm http cache pathe@https://registry.npmjs.org/pathe/-/pathe-2.0.3.tgz 0ms (cache hit)
+npm http cache p-locate@https://registry.npmjs.org/p-locate/-/p-locate-5.0.0.tgz 0ms (cache hit)
+npm http cache p-limit@https://registry.npmjs.org/p-limit/-/p-limit-3.1.0.tgz 0ms (cache hit)
+npm http cache playwright@https://registry.npmjs.org/playwright/-/playwright-1.57.0.tgz 0ms (cache hit)
+npm http cache natural-compare@https://registry.npmjs.org/natural-compare/-/natural-compare-1.4.0.tgz 0ms (cache hit)
+npm http cache obug@https://registry.npmjs.org/obug/-/obug-2.2.1.tgz 0ms (cache hit)
+npm http cache nanoid@https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz 0ms (cache hit)
+npm http cache ms@https://registry.npmjs.org/ms/-/ms-2.1.3.tgz 0ms (cache hit)
+npm http cache minimatch@https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz 0ms (cache hit)
+npm http cache optionator@https://registry.npmjs.org/optionator/-/optionator-0.9.4.tgz 0ms (cache hit)
+npm http cache magic-string@https://registry.npmjs.org/magic-string/-/magic-string-0.30.21.tgz 0ms (cache hit)
+npm http cache lodash.merge@https://registry.npmjs.org/lodash.merge/-/lodash.merge-4.6.2.tgz 0ms (cache hit)
+npm http cache locate-path@https://registry.npmjs.org/locate-path/-/locate-path-6.0.0.tgz 0ms (cache hit)
+npm http cache levn@https://registry.npmjs.org/levn/-/levn-0.4.1.tgz 0ms (cache hit)
+npm http cache lexical@https://registry.npmjs.org/lexical/-/lexical-0.54.0.tgz 0ms (cache hit)
+npm http cache json-stable-stringify-without-jsonify@https://registry.npmjs.org/json-stable-stringify-without-jsonify/-/json-stable-stringify-without-jsonify-1.0.1.tgz 0ms (cache hit)
+npm http cache json-schema-traverse@https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-0.4.1.tgz 0ms (cache hit)
+npm http cache json-buffer@https://registry.npmjs.org/json-buffer/-/json-buffer-3.0.1.tgz 0ms (cache hit)
+npm http cache js-yaml@https://registry.npmjs.org/js-yaml/-/js-yaml-4.3.3.tgz 0ms (cache hit)
+npm http cache keyv@https://registry.npmjs.org/keyv/-/keyv-4.5.4.tgz 0ms (cache hit)
+npm http cache isexe@https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz 0ms (cache hit)
+npm http cache is-extglob@https://registry.npmjs.org/is-extglob/-/is-extglob-2.1.1.tgz 0ms (cache hit)
+npm http cache imurmurhash@https://registry.npmjs.org/imurmurhash/-/imurmurhash-0.1.4.tgz 0ms (cache hit)
+npm http cache has-flag@https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz 0ms (cache hit)
+npm http cache ignore@https://registry.npmjs.org/ignore/-/ignore-5.3.2.tgz 0ms (cache hit)
+npm http cache graphemer@https://registry.npmjs.org/graphemer/-/graphemer-1.4.0.tgz 0ms (cache hit)
+npm http cache import-fresh@https://registry.npmjs.org/import-fresh/-/import-fresh-3.3.1.tgz 0ms (cache hit)
+npm http cache globals@https://registry.npmjs.org/globals/-/globals-16.5.0.tgz 0ms (cache hit)
+npm http cache glob-parent@https://registry.npmjs.org/glob-parent/-/glob-parent-6.0.2.tgz 0ms (cache hit)
+npm http cache is-glob@https://registry.npmjs.org/is-glob/-/is-glob-4.0.3.tgz 0ms (cache hit)
+npm http cache fsevents@https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz 0ms (cache hit)
+npm http cache flatted@https://registry.npmjs.org/flatted/-/flatted-3.6.1.tgz 0ms (cache hit)
+npm http cache flat-cache@https://registry.npmjs.org/flat-cache/-/flat-cache-4.0.1.tgz 0ms (cache hit)
+npm http cache fdir@https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz 0ms (cache hit)
+npm http cache file-entry-cache@https://registry.npmjs.org/file-entry-cache/-/file-entry-cache-8.0.0.tgz 0ms (cache hit)
+npm http cache fast-levenshtein@https://registry.npmjs.org/fast-levenshtein/-/fast-levenshtein-2.0.6.tgz 0ms (cache hit)
+npm http cache fast-json-stable-stringify@https://registry.npmjs.org/fast-json-stable-stringify/-/fast-json-stable-stringify-2.1.0.tgz 0ms (cache hit)
+npm http cache expect-type@https://registry.npmjs.org/expect-type/-/expect-type-1.4.0.tgz 0ms (cache hit)
+npm http cache find-up@https://registry.npmjs.org/find-up/-/find-up-5.0.0.tgz 0ms (cache hit)
+npm http cache fast-deep-equal@https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz 0ms (cache hit)
+npm http cache esutils@https://registry.npmjs.org/esutils/-/esutils-2.0.3.tgz 0ms (cache hit)
+npm http cache estree-walker@https://registry.npmjs.org/estree-walker/-/estree-walker-3.0.3.tgz 0ms (cache hit)
+npm http cache estraverse@https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz 0ms (cache hit)
+npm http cache esquery@https://registry.npmjs.org/esquery/-/esquery-1.7.0.tgz 0ms (cache hit)
+npm http cache espree@https://registry.npmjs.org/espree/-/espree-10.4.0.tgz 0ms (cache hit)
+npm http cache eslint-visitor-keys@https://registry.npmjs.org/eslint-visitor-keys/-/eslint-visitor-keys-4.2.1.tgz 0ms (cache hit)
+npm http cache eslint@https://registry.npmjs.org/eslint/-/eslint-9.39.1.tgz 0ms (cache hit)
+npm http cache esrecurse@https://registry.npmjs.org/esrecurse/-/esrecurse-4.3.0.tgz 0ms (cache hit)
+npm http cache eslint-scope@https://registry.npmjs.org/eslint-scope/-/eslint-scope-8.4.0.tgz 0ms (cache hit)
+npm http cache escape-string-regexp@https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-4.0.0.tgz 0ms (cache hit)
+npm http cache esbuild@https://registry.npmjs.org/esbuild/-/esbuild-0.25.12.tgz 0ms (cache hit)
+npm http cache es-module-lexer@https://registry.npmjs.org/es-module-lexer/-/es-module-lexer-1.7.0.tgz 0ms (cache hit)
+npm http cache deep-is@https://registry.npmjs.org/deep-is/-/deep-is-0.1.4.tgz 0ms (cache hit)
+npm http cache debug@https://registry.npmjs.org/debug/-/debug-4.4.3.tgz 0ms (cache hit)
+npm http cache cross-spawn@https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz 0ms (cache hit)
+npm http cache echarts@https://registry.npmjs.org/echarts/-/echarts-6.1.0.tgz 0ms (cache hit)
+npm http cache concat-map@https://registry.npmjs.org/concat-map/-/concat-map-0.0.1.tgz 0ms (cache hit)
+npm http cache color-name@https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz 0ms (cache hit)
+npm http cache color-convert@https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz 0ms (cache hit)
+npm http cache chalk@https://registry.npmjs.org/chalk/-/chalk-4.1.2.tgz 0ms (cache hit)
+npm http cache chai@https://registry.npmjs.org/chai/-/chai-6.3.0.tgz 0ms (cache hit)
+npm http cache brace-expansion@https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz 0ms (cache hit)
+npm http cache balanced-match@https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz 0ms (cache hit)
+npm http cache callsites@https://registry.npmjs.org/callsites/-/callsites-3.1.0.tgz 0ms (cache hit)
+npm http cache assertion-error@https://registry.npmjs.org/assertion-error/-/assertion-error-2.0.1.tgz 0ms (cache hit)
+npm http cache argparse@https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz 0ms (cache hit)
+npm http cache ansi-styles@https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz 0ms (cache hit)
+npm http cache ajv@https://registry.npmjs.org/ajv/-/ajv-6.15.0.tgz 0ms (cache hit)
+npm http cache acorn-jsx@https://registry.npmjs.org/acorn-jsx/-/acorn-jsx-5.3.2.tgz 0ms (cache hit)
+npm http cache acorn@https://registry.npmjs.org/acorn/-/acorn-8.19.2.tgz 0ms (cache hit)
+npm http cache @vitest/utils@https://registry.npmjs.org/@vitest/utils/-/utils-4.0.15.tgz 0ms (cache hit)
+npm http cache @vitest/snapshot@https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.0.15.tgz 0ms (cache hit)
+npm http cache @vitest/spy@https://registry.npmjs.org/@vitest/spy/-/spy-4.0.15.tgz 0ms (cache hit)
+npm http cache @vitest/runner@https://registry.npmjs.org/@vitest/runner/-/runner-4.0.15.tgz 0ms (cache hit)
+npm http cache @vitest/pretty-format@https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.0.15.tgz 0ms (cache hit)
+npm http cache @vitest/mocker@https://registry.npmjs.org/@vitest/mocker/-/mocker-4.0.15.tgz 0ms (cache hit)
+npm http cache @vitest/expect@https://registry.npmjs.org/@vitest/expect/-/expect-4.0.15.tgz 0ms (cache hit)
+npm http cache @typescript-eslint/visitor-keys@https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.48.1.tgz 0ms (cache hit)
+npm http cache @typescript-eslint/utils@https://registry.npmjs.org/@typescript-eslint/utils/-/utils-8.48.1.tgz 0ms (cache hit)
+npm http cache @typescript-eslint/typescript-estree@https://registry.npmjs.org/@typescript-eslint/typescript-estree/-/typescript-estree-8.48.1.tgz 0ms (cache hit)
+npm http cache @typescript-eslint/types@https://registry.npmjs.org/@typescript-eslint/types/-/types-8.48.1.tgz 0ms (cache hit)
+npm http cache @typescript-eslint/type-utils@https://registry.npmjs.org/@typescript-eslint/type-utils/-/type-utils-8.48.1.tgz 0ms (cache hit)
+npm http cache @typescript-eslint/tsconfig-utils@https://registry.npmjs.org/@typescript-eslint/tsconfig-utils/-/tsconfig-utils-8.48.1.tgz 0ms (cache hit)
+npm http cache @typescript-eslint/scope-manager@https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.48.1.tgz 0ms (cache hit)
+npm http cache @typescript-eslint/project-service@https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.48.1.tgz 0ms (cache hit)
+npm http cache @typescript-eslint/parser@https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.48.1.tgz 0ms (cache hit)
+npm http cache @typescript-eslint/eslint-plugin@https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.48.1.tgz 0ms (cache hit)
+npm http cache @types/node@https://registry.npmjs.org/@types/node/-/node-24.10.1.tgz 0ms (cache hit)
+npm http cache @types/json-schema@https://registry.npmjs.org/@types/json-schema/-/json-schema-7.0.15.tgz 0ms (cache hit)
+npm http cache @types/estree@https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz 0ms (cache hit)
+npm http cache @types/deep-eql@https://registry.npmjs.org/@types/deep-eql/-/deep-eql-4.0.2.tgz 0ms (cache hit)
+npm http cache @types/chai@https://registry.npmjs.org/@types/chai/-/chai-5.2.3.tgz 0ms (cache hit)
+npm http cache @standard-schema/spec@https://registry.npmjs.org/@standard-schema/spec/-/spec-1.1.0.tgz 0ms (cache hit)
+npm http cache @rollup/rollup-darwin-arm64@https://registry.npmjs.org/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-4.71.1.tgz 0ms (cache hit)
+npm http cache @playwright/test@https://registry.npmjs.org/@playwright/test/-/test-1.57.0.tgz 0ms (cache hit)
+npm http cache @mozilla/readability@https://registry.npmjs.org/@mozilla/readability/-/readability-0.6.0.tgz 0ms (cache hit)
+npm http cache @jridgewell/sourcemap-codec@https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.6.0.tgz 0ms (cache hit)
+npm http cache @lexical/internal@https://registry.npmjs.org/@lexical/internal/-/internal-0.54.0.tgz 0ms (cache hit)
+npm http cache @humanwhocodes/retry@https://registry.npmjs.org/@humanwhocodes/retry/-/retry-0.4.3.tgz 0ms (cache hit)
+npm http cache @humanwhocodes/module-importer@https://registry.npmjs.org/@humanwhocodes/module-importer/-/module-importer-1.0.1.tgz 0ms (cache hit)
+npm http cache @humanfs/types@https://registry.npmjs.org/@humanfs/types/-/types-0.15.0.tgz 0ms (cache hit)
+npm http cache @humanfs/node@https://registry.npmjs.org/@humanfs/node/-/node-0.16.8.tgz 0ms (cache hit)
+npm http cache @humanfs/core@https://registry.npmjs.org/@humanfs/core/-/core-0.19.2.tgz 0ms (cache hit)
+npm http cache @eslint/plugin-kit@https://registry.npmjs.org/@eslint/plugin-kit/-/plugin-kit-0.4.1.tgz 0ms (cache hit)
+npm http cache @eslint/object-schema@https://registry.npmjs.org/@eslint/object-schema/-/object-schema-2.1.7.tgz 0ms (cache hit)
+npm http cache @eslint/js@https://registry.npmjs.org/@eslint/js/-/js-9.39.1.tgz 0ms (cache hit)
+npm http cache @eslint/eslintrc@https://registry.npmjs.org/@eslint/eslintrc/-/eslintrc-3.3.7.tgz 0ms (cache hit)
+npm http cache @eslint/core@https://registry.npmjs.org/@eslint/core/-/core-0.17.0.tgz 0ms (cache hit)
+npm http cache @eslint/config-array@https://registry.npmjs.org/@eslint/config-array/-/config-array-0.21.2.tgz 0ms (cache hit)
+npm http cache @eslint/config-helpers@https://registry.npmjs.org/@eslint/config-helpers/-/config-helpers-0.4.2.tgz 0ms (cache hit)
+npm http cache @eslint-community/regexpp@https://registry.npmjs.org/@eslint-community/regexpp/-/regexpp-4.12.4.tgz 0ms (cache hit)
+npm http cache @eslint-community/eslint-utils@https://registry.npmjs.org/@eslint-community/eslint-utils/-/eslint-utils-4.10.1.tgz 0ms (cache hit)
+npm http cache @esbuild/darwin-arm64@https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.25.12.tgz 0ms (cache hit)
+npm http cache fsevents@https://registry.npmjs.org/fsevents/-/fsevents-2.3.2.tgz 0ms (cache hit)
+npm http cache brace-expansion@https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.8.tgz 0ms (cache hit)
+npm http cache minimatch@https://registry.npmjs.org/minimatch/-/minimatch-9.0.9.tgz 0ms (cache hit)
+npm http cache ignore@https://registry.npmjs.org/ignore/-/ignore-7.0.18.tgz 0ms (cache hit)
+npm http cache eslint-visitor-keys@https://registry.npmjs.org/eslint-visitor-keys/-/eslint-visitor-keys-3.4.3.tgz 0ms (cache hit)
+npm http cache globals@https://registry.npmjs.org/globals/-/globals-14.0.0.tgz 0ms (cache hit)
+npm http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 350ms
+npm http cache https://registry.npmjs.org/@vitest%2fmocker 14ms (cache hit)
+npm http cache https://registry.npmjs.org/vitest 17ms (cache hit)
+npm http cache https://registry.npmjs.org/minimatch 24ms (cache hit)
+npm http cache https://registry.npmjs.org/vite 26ms (cache hit)
+npm http cache https://registry.npmjs.org/@typescript-eslint%2ftypescript-estree 16ms (cache hit)
+npm http cache https://registry.npmjs.org/typescript-eslint 12ms (cache hit)
+npm http cache https://registry.npmjs.org/@typescript-eslint%2ftype-utils 25ms (cache hit)
+npm http cache https://registry.npmjs.org/@typescript-eslint%2futils 52ms (cache hit)
+npm http cache https://registry.npmjs.org/@typescript-eslint%2fparser 81ms (cache hit)
+npm http cache https://registry.npmjs.org/@typescript-eslint%2feslint-plugin 14ms (cache hit)
+npm warn deprecated eslint@9.39.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+npm info run esbuild@0.25.12 postinstall node_modules/esbuild node install.js
+npm info run esbuild@0.25.12 postinstall { code: 0, signal: null }
+
+added 157 packages, and audited 158 packages in 2s
+
+50 packages are looking for funding
+  run `npm fund` for details
+
+10 vulnerabilities (8 moderate, 1 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm verbose cwd /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web
+npm verbose os Darwin 25.6.0
+npm verbose node v22.23.2
+npm verbose npm  v10.9.8
+npm verbose exit 0
+npm info ok
++ npm run wasm
+
+> addendum-relay-web@0.1.0 wasm
+> wasm-pack build ../crates/wasm-api --target web --out-dir ../../web/pkg
+
+[INFO]: 🎯  Checking for the Wasm target...
+[INFO]: 🌀  Compiling to Wasm...
+    Finished `release` profile [optimized] target(s) in 0.05s
+[INFO]: ⬇️  Installing wasm-bindgen...
+[INFO]: Optimizing wasm binaries with `wasm-opt`...
+[INFO]: Optional fields missing from Cargo.toml: 'description', 'repository'. These are not necessary, but recommended
+[INFO]: License key is set in Cargo.toml but no LICENSE file(s) were found; Please add the LICENSE file(s) to your project directory
+[INFO]: ✨   Done in 0.57s
+[INFO]: 📦   Your wasm pkg is ready to publish at ../web/pkg.
++ npm run typecheck
+
+> addendum-relay-web@0.1.0 typecheck
+> tsc --noEmit
+
++ npm run lint
+
+> addendum-relay-web@0.1.0 lint
+> eslint src --max-warnings 0
+
++ npm test
+
+> addendum-relay-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.0.15 /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay/web
+
+ ✓ src/view.test.ts (2 tests) 1ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  22:24:18
+   Duration  98ms (transform 14ms, setup 0ms, import 19ms, tests 1ms, environment 0ms)
+
++ npm run build
+
+> addendum-relay-web@0.1.0 build
+> npm run wasm && vite build
+
+
+> addendum-relay-web@0.1.0 wasm
+> wasm-pack build ../crates/wasm-api --target web --out-dir ../../web/pkg
+
+[INFO]: 🎯  Checking for the Wasm target...
+[INFO]: 🌀  Compiling to Wasm...
+    Finished `release` profile [optimized] target(s) in 0.02s
+[INFO]: ⬇️  Installing wasm-bindgen...
+[INFO]: Optimizing wasm binaries with `wasm-opt`...
+[INFO]: Optional fields missing from Cargo.toml: 'description', 'repository'. These are not necessary, but recommended
+[INFO]: License key is set in Cargo.toml but no LICENSE file(s) were found; Please add the LICENSE file(s) to your project directory
+[INFO]: ✨   Done in 0.51s
+[INFO]: 📦   Your wasm pkg is ready to publish at ../web/pkg.
+vite v7.2.7 building client environment for production...
+transforming...
+✓ 600 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.69 kB │ gzip:   0.41 kB
+dist/assets/wasm_api_bg-BUD5N0RE.wasm  392.09 kB │ gzip: 156.78 kB
+dist/assets/index-DXcffGX1.css           6.06 kB │ gzip:   2.04 kB
+dist/assets/index-BuSnzbf_.js          734.30 kB │ gzip: 246.79 kB │ map: 3,579.43 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.51s
++ npm audit --omit=dev
+found 0 vulnerabilities
++ npm run test:e2e
+
+> addendum-relay-web@0.1.0 test:e2e
+> playwright test
+
+[1A[2K[2m[WebServer] [22m(node:50416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 8 tests using 2 workers
+
+[1A[2K(node:50419) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:50418) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:50419) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:50418) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/8] [mobile] › tests/journeys.spec.ts:10:1 › happy path edits a routed answer and records a new receipt
+[1A[2K[2/8] [desktop] › tests/journeys.spec.ts:10:1 › happy path edits a routed answer and records a new receipt
+[1A[2K[3/8] [desktop] › tests/journeys.spec.ts:26:1 › adversarial snapshot preserves accepted state
+[1A[2K[4/8] [mobile] › tests/journeys.spec.ts:26:1 › adversarial snapshot preserves accepted state
+[1A[2K[5/8] [desktop] › tests/journeys.spec.ts:34:1 › script-only HTML import preserves accepted state
+[1A[2K[6/8] [mobile] › tests/journeys.spec.ts:34:1 › script-only HTML import preserves accepted state
+[1A[2K[7/8] [desktop] › tests/journeys.spec.ts:42:1 › restart restores the accepted revision and receipt
+[1A[2K[8/8] [mobile] › tests/journeys.spec.ts:42:1 › restart restores the accepted revision and receipt
+[1A[2K  8 passed (3.7s)
++ cd /Users/nicholasruest/Documents/Codex/2026-12-15/daily-github-project-build/work/addendum-relay
++ ./scripts/language-inventory.sh
+{
+  "rust_production": 1553,
+  "rust_tests": 509,
+  "typescript_presentation": 77,
+  "typescript_tests": 63,
+  "css_presentation": 38,
+  "javascript_runtime": 0,
+  "generated_typescript": 702,
+  "generated_wasm_bytes": 392092,
+  "rust_share_functional_percent": 95.28,
+  "rust_domain_logic_percent": 100
+}
++ git diff --check
++ git status --short
++ git rev-parse HEAD
++ echo UNCOMMITTED
++ find web/dist -type f -print0
++ sort -z
++ xargs -0 shasum -a 256

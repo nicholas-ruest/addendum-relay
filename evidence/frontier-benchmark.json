@@ -1,0 +1,38 @@
+{
+  "link_parameter_source": "preregistered_clayton_no_design_fit",
+  "validation_fixtures": 12,
+  "calibration_fixtures": 12,
+  "held_out_fixtures": 36,
+  "impacted_answers": 72,
+  "candidate_recall": 1.0,
+  "baseline_recall": 1.0,
+  "candidate_false_positives": 0,
+  "candidate_false_negatives": 0,
+  "baseline_false_positives": 0,
+  "baseline_false_negatives": 0,
+  "false_safe": 0,
+  "replay_mismatches": 0,
+  "candidate_median_minutes": 59,
+  "baseline_median_minutes": 79,
+  "minutes_reduction": 0.25316455696202533,
+  "abstentions": 0,
+  "candidate_runtime_micros": 197837,
+  "calibrated_weight": 0.9567939994948326,
+  "example_selected_strategies": [
+    "lexical-impact",
+    "evidence-age",
+    "prior-miss"
+  ],
+  "factor_order": [
+    "lexical-impact",
+    "evidence-age",
+    "prior-miss",
+    "constraint-scan"
+  ],
+  "independence_order": [
+    "lexical-impact",
+    "constraint-scan",
+    "evidence-age",
+    "prior-miss"
+  ]
+}

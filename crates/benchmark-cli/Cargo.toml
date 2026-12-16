@@ -1,0 +1,13 @@
+[package]
+name = "benchmark-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+[dependencies]
+factor-route = { path = "../factor-route", version = "0.1.0" }
+conformal-calibration = { path = "../conformal-calibration", version = "0.1.0" }
+serde.workspace = true
+serde_json.workspace = true
+[lints]
+workspace = true

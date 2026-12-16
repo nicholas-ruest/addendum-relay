@@ -1,0 +1,11 @@
+[package]
+name = "requirement-context"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+[dependencies]
+contract-model = { path = "../contract-model", version = "0.1.0" }
+thiserror.workspace = true
+[lints]
+workspace = true

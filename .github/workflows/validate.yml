@@ -1,0 +1,49 @@
+name: exact-sha validation and pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.99.1
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: sudo apt-get update && sudo apt-get install -y jq libxml2-utils ripgrep
+      - run: cargo install wasm-pack --version 0.15.1 --locked
+      - run: cargo install cargo-audit --locked
+      - run: cd web && npm ci && npx playwright install --with-deps chromium
+      - run: ./scripts/validate.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: addendum-relay-evidence-${{ github.sha }}
+          path: evidence
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: web/dist
+  deploy:
+    needs: validate
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Deploy exact validated SHA
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,9 @@
+export type Requirement = { id: string; text: string; review_minutes: number; failure_probability: number; provenance: "observed" | "authored" | "inferred" | "predicted" };
+export type Answer = { id: string; requirement_id: string; text: string; evidence_ids: string[] };
+export type Change = { id: string; text: string; source: string; observed_at: string };
+export type RevisionRecord = { answer_id: string; requirement_id: string; previous_text: string; accepted_text: string; receipt: string };
+export type Workspace = { version: number; title: string; closes_at: string; requirements: Requirement[]; answers: Answer[]; changes: Change[]; revisions: RevisionRecord[]; completed_requirement_ids: string[]; coherence: { source_hash: string; epoch: number; requirement_ids: string[] }; evidence_facts: Array<{ id: string; partition: string; value: string }>; prior_episodes: Array<{ id: string; tags: string[]; missed: boolean }>; receipt: string | null };
+export type Impact = { change_id: string; requirement_id: string; strength: number; reasons: string[] };
+export type ReviewAction = { requirement_id: string; minutes: number; marginal_risk: number; selected: boolean };
+export type Analysis = { impacts: Impact[]; actions: ReviewAction[]; independent_risk: number; calibrated_risk: number; selected_minutes: number; receipt: string; notices: string[] };
+export type Graph = { nodes: Array<{ id: string; name: string; category: number }>; links: Array<{ source: string; target: string; value: number }> };

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" role="img" aria-labelledby="title desc">
+  <title id="title">Addendum impact wave</title><desc id="desc">A new addendum sends an animated pulse through three affected requirements while an unrelated requirement stays dim.</desc>
+  <rect width="800" height="260" rx="24" fill="#101713"/><g font-family="system-ui" fill="#f6f2e8" font-weight="700"><text x="38" y="42">Observed change</text><text x="520" y="42">Requirements</text></g>
+  <circle cx="150" cy="135" r="54" fill="#f4b860"/><text x="150" y="140" text-anchor="middle" font-family="system-ui" font-weight="800" fill="#172019">ADD-03</text>
+  <g fill="none" stroke="#80d6b2" stroke-width="5" stroke-linecap="round"><path d="M205 120 C330 60 420 70 535 90"/><path d="M205 135 C340 135 420 135 535 135"/><path d="M205 150 C330 210 420 195 535 180"/></g>
+  <g fill="#80d6b2"><circle cx="585" cy="90" r="34"/><circle cx="585" cy="135" r="34"/><circle cx="585" cy="180" r="34"/></g><circle cx="710" cy="210" r="27" fill="#344139"/>
+  <g font-family="system-ui" font-size="13" font-weight="800" text-anchor="middle" fill="#102018"><text x="585" y="95">R-03</text><text x="585" y="140">R-04</text><text x="585" y="185">R-05</text></g>
+  <circle r="9" fill="#fff4cf"><animateMotion dur="2.4s" repeatCount="indefinite" path="M205 120 C330 60 420 70 535 90"/></circle>
+  <circle r="7" fill="#fff4cf"><animateMotion dur="2.4s" begin=".5s" repeatCount="indefinite" path="M205 135 C340 135 420 135 535 135"/></circle>
+  <circle r="6" fill="#fff4cf"><animateMotion dur="2.4s" begin="1s" repeatCount="indefinite" path="M205 150 C330 210 420 195 535 180"/></circle>
+</svg>

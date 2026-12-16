@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" role="img" aria-labelledby="title desc">
+  <title id="title">Correlation-aware review route</title><desc id="desc">Risk and review time bars animate into a short selected route while correlated low-risk items remain held.</desc>
+  <rect width="800" height="260" rx="24" fill="#101713"/><text x="38" y="42" font-family="system-ui" font-weight="800" fill="#f6f2e8">Smallest supported review set</text>
+  <g font-family="system-ui" fill="#a8b5a9" font-size="14"><text x="55" y="94">R-05</text><text x="55" y="134">R-03</text><text x="55" y="174">R-04</text><text x="55" y="214">R-02</text></g>
+  <g><rect x="110" y="72" width="0" height="26" rx="8" fill="#f4b860"><animate attributeName="width" values="0;420;420" dur="3s" repeatCount="indefinite"/></rect><rect x="110" y="112" width="0" height="26" rx="8" fill="#80d6b2"><animate attributeName="width" values="0;315;315" begin=".25s" dur="3s" repeatCount="indefinite"/></rect><rect x="110" y="152" width="0" height="26" rx="8" fill="#80d6b2"><animate attributeName="width" values="0;250;250" begin=".5s" dur="3s" repeatCount="indefinite"/></rect><rect x="110" y="192" width="130" height="26" rx="8" fill="#334139"/></g>
+  <path d="M610 65 v150" stroke="#f6f2e8" stroke-dasharray="5 8" opacity=".6"/><text x="628" y="92" font-family="system-ui" fill="#f6f2e8" font-weight="700">target met</text><text x="628" y="116" font-family="system-ui" fill="#a8b5a9" font-size="13">stop reviewing</text>
+  <circle cx="610" cy="166" r="10" fill="#f4b860"><animate attributeName="cy" values="205;166;166" dur="3s" repeatCount="indefinite"/></circle>
+</svg>

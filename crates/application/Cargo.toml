@@ -1,0 +1,32 @@
+[package]
+name = "application"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+[dependencies]
+contract-model = { path = "../contract-model", version = "0.1.0" }
+opportunity-context = { path = "../opportunity-context", version = "0.1.0" }
+requirement-context = { path = "../requirement-context", version = "0.1.0" }
+evidence-context = { path = "../evidence-context", version = "0.1.0" }
+addendum-context = { path = "../addendum-context", version = "0.1.0" }
+answer-context = { path = "../answer-context", version = "0.1.0" }
+impact-context = { path = "../impact-context", version = "0.1.0" }
+review-context = { path = "../review-context", version = "0.1.0" }
+portfolio-context = { path = "../portfolio-context", version = "0.1.0" }
+receipt-context = { path = "../receipt-context", version = "0.1.0" }
+snapshot-context = { path = "../snapshot-context", version = "0.1.0" }
+factor-route = { path = "../factor-route", version = "0.1.0" }
+conformal-calibration = { path = "../conformal-calibration", version = "0.1.0" }
+text-fingerprint = { path = "../text-fingerprint", version = "0.1.0" }
+html-boundary = { path = "../html-boundary", version = "0.1.0" }
+lexical-contract = { path = "../lexical-contract", version = "0.1.0" }
+echarts-contract = { path = "../echarts-contract", version = "0.1.0" }
+rulake-adapter = { path = "../rulake-adapter", version = "0.1.0" }
+agentdb-adapter = { path = "../agentdb-adapter", version = "0.1.0" }
+fact-adapter = { path = "../fact-adapter", version = "0.1.0" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+[lints]
+workspace = true
