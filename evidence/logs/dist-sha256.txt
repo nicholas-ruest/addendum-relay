@@ -1,5 +1,5 @@
-a301254782345afef22cce8f5b6e75a3c62c5498d380baa5b551932987abc635  web/dist/assets/index-BebeMoDU.js
-cecf10c9510320478238549870ae046350c17034f0df33f250b34bc7869eb21a  web/dist/assets/index-BebeMoDU.js.map
+8402dfa755e40fb88c7677facbbd2fb56fcf6f5df60621dd73f28d47e11740b6  web/dist/assets/index-Bs1bjGaq.js
+4ee18364491a8876bd7d122d10716eec209c22483efb14f4e6be489b1f5ddb06  web/dist/assets/index-Bs1bjGaq.js.map
 be164eb8deb913e118b77c54cf60a28d6bd924638161b6a67ae936a977206154  web/dist/assets/index-DXcffGX1.css
 c614c8cdc746df5c198258a595a517dfd68c15a5ffdce5e19ada1b3d91524bab  web/dist/assets/wasm_api_bg-yONJRHdp.wasm
-080ac94269afb36b5ed8bb63dd0c5e86b23d4eb87c2885eebb760733a6193554  web/dist/index.html
+707a9b858c5ddd02eaae5504a3e712c24b83dbcde24b42daa1c484a6d9c31f33  web/dist/index.html
