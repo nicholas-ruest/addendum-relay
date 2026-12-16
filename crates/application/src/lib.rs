@@ -82,6 +82,8 @@ fn refresh_integrations(workspace: &mut Workspace, epoch: u64) {
         requirement_ids: impacts
             .iter()
             .map(|impact| impact.requirement_id.clone())
+            .collect::<std::collections::BTreeSet<_>>()
+            .into_iter()
             .collect(),
     };
     workspace
@@ -159,13 +161,26 @@ pub fn analyze(workspace: &Workspace) -> Result<Analysis, AppError> {
         epoch: workspace.coherence.epoch,
         requirement_ids: workspace.coherence.requirement_ids.clone(),
     };
-    let cached_ids = rulake_adapter::read(&lease, &source_hash, workspace.coherence.epoch)
+    let current_ids = impacts
+        .iter()
+        .map(|impact| impact.requirement_id.clone())
+        .collect::<std::collections::BTreeSet<_>>()
+        .into_iter()
+        .collect::<Vec<_>>();
+    let mut lease_book = rulake_adapter::LeaseBook::new();
+    lease_book
+        .append(lease)
+        .map_err(|e| AppError::Abstained(e.to_string()))?;
+    let cached_version = lease_book
+        .resolve(&source_hash, workspace.coherence.epoch, &current_ids)
         .map_err(|e| AppError::Abstained(e.to_string()))?;
     let current_ids = impacts
         .iter()
         .map(|impact| impact.requirement_id.as_str())
         .collect::<std::collections::BTreeSet<_>>();
-    let cached_ids = cached_ids
+    let cached_ids = cached_version
+        .lease
+        .requirement_ids
         .iter()
         .map(String::as_str)
         .collect::<std::collections::BTreeSet<_>>();
@@ -178,17 +193,23 @@ pub fn analyze(workspace: &Workspace) -> Result<Analysis, AppError> {
         evidence_context::ingest(&change.id, "live", &change.text)
             .map_err(|e| AppError::Workspace(e.to_string()))?;
     }
-    let mut facts = Vec::new();
+    let mut fact_store = fact_adapter::FactStore::new();
     for evidence in &workspace.evidence_facts {
-        fact_adapter::insert(
-            &mut facts,
-            Fact {
+        fact_store
+            .insert(Fact {
                 id: evidence.id.clone(),
                 partition: evidence.partition.clone(),
                 value: evidence.value.clone(),
-            },
-        )
-        .map_err(|e| AppError::Workspace(e.to_string()))?;
+            })
+            .map_err(|e| AppError::Workspace(e.to_string()))?;
+    }
+    if fact_store
+        .resolve("solicitation:title")
+        .is_none_or(|fact| fact.partition != "frozen")
+    {
+        return Err(AppError::Workspace(
+            "FACT frozen solicitation projection is missing".into(),
+        ));
     }
     let episodes = workspace
         .prior_episodes
@@ -275,8 +296,20 @@ pub fn analyze(workspace: &Workspace) -> Result<Analysis, AppError> {
             .split_whitespace()
             .map(|v| v.to_lowercase())
             .collect::<Vec<_>>();
-        let prior = agentdb_adapter::retrieve(&episodes, &tags).map_or(0.0, |(episode, score)| {
-            if episode.missed { score * 0.08 } else { 0.0 }
+        let prior = agentdb_adapter::rank(
+            &episodes,
+            &tags,
+            agentdb_adapter::RetrievalPolicy::default(),
+        )
+        .map_err(|error| AppError::Workspace(error.to_string()))?
+        .into_iter()
+        .next()
+        .map_or(0.0, |ranked| {
+            if ranked.episode.missed {
+                ranked.score * 0.08
+            } else {
+                0.0
+            }
         });
         let constraint_match = tags.iter().any(|tag| {
             matches!(
@@ -478,6 +511,12 @@ mod tests {
         assert!(matches!(analyze(&seed), Err(AppError::Abstained(_))));
     }
     #[test]
+    fn removing_rulake_projection_rejects_production_analysis() {
+        let mut seed = seed_workspace();
+        seed.coherence.requirement_ids.clear();
+        assert!(matches!(analyze(&seed), Err(AppError::Abstained(_))));
+    }
+    #[test]
     fn fact_collision_rejects_live_overwrite_of_frozen_evidence() {
         let mut seed = seed_workspace();
         seed.evidence_facts.push(EvidenceFact {
@@ -485,6 +524,13 @@ mod tests {
             partition: "live".into(),
             value: "replacement".into(),
         });
+        assert!(matches!(analyze(&seed), Err(AppError::Workspace(_))));
+    }
+    #[test]
+    fn removing_fact_frozen_root_rejects_production_analysis() {
+        let mut seed = seed_workspace();
+        seed.evidence_facts
+            .retain(|fact| fact.id != "solicitation:title");
         assert!(matches!(analyze(&seed), Err(AppError::Workspace(_))));
     }
     #[test]
@@ -519,7 +565,7 @@ mod tests {
         assert!(analyze(&next).is_ok());
     }
     #[test]
-    fn agentdb_episode_changes_the_production_risk_score() {
+    fn agentdb_outcome_confidence_changes_the_production_risk_score() {
         let with_prior = seed_workspace();
         let with_score = analyze(&with_prior)
             .unwrap()
@@ -528,9 +574,32 @@ mod tests {
             .find(|action| action.requirement_id == "R-03")
             .unwrap()
             .marginal_risk;
-        let mut without_prior = with_prior;
-        without_prior.prior_episodes.clear();
-        let without_score = analyze(&without_prior)
+        let mut lower_confidence = with_prior;
+        lower_confidence
+            .prior_episodes
+            .iter_mut()
+            .for_each(|episode| episode.missed = false);
+        let lower_score = analyze(&lower_confidence)
+            .unwrap()
+            .actions
+            .iter()
+            .find(|action| action.requirement_id == "R-03")
+            .unwrap()
+            .marginal_risk;
+        assert!(with_score > lower_score);
+    }
+    #[test]
+    fn removing_agentdb_index_changes_production_risk_score() {
+        let mut seed = seed_workspace();
+        let with_score = analyze(&seed)
+            .unwrap()
+            .actions
+            .iter()
+            .find(|action| action.requirement_id == "R-03")
+            .unwrap()
+            .marginal_risk;
+        seed.prior_episodes.clear();
+        let without_score = analyze(&seed)
             .unwrap()
             .actions
             .iter()

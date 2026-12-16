@@ -14,6 +14,22 @@ pub enum RequirementError {
     Bounds,
 }
 
+/// Events emitted by the RequirementSet aggregate.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum RequirementEvent {
+    /// A complete requirement set passed all invariants.
+    Accepted {
+        /// Accepted requirement identities.
+        ids: Vec<String>,
+    },
+}
+
+/// Outbound Requirement context event port.
+pub trait RequirementPort {
+    /// Publish an accepted requirement event.
+    fn publish(&mut self, event: RequirementEvent);
+}
+
 /// Validate the consistency boundary for an opportunity's requirements.
 pub fn validate(items: &[Requirement]) -> Result<(), RequirementError> {
     let mut ids = HashSet::new();
@@ -33,6 +49,18 @@ pub fn validate(items: &[Requirement]) -> Result<(), RequirementError> {
     Ok(())
 }
 
+/// Validate the aggregate and emit one event containing its stable identities.
+pub fn validate_and_emit<P: RequirementPort>(
+    items: &[Requirement],
+    port: &mut P,
+) -> Result<(), RequirementError> {
+    validate(items)?;
+    port.publish(RequirementEvent::Accepted {
+        ids: items.iter().map(|item| item.id.clone()).collect(),
+    });
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -48,6 +76,31 @@ mod tests {
                 provenance: Provenance::Observed
             }])
             .is_ok()
+        );
+    }
+    #[test]
+    fn accepted_set_emits_all_ids() {
+        #[derive(Default)]
+        struct Events(Vec<RequirementEvent>);
+        impl RequirementPort for Events {
+            fn publish(&mut self, event: RequirementEvent) {
+                self.0.push(event);
+            }
+        }
+        let item = Requirement {
+            id: "R1".into(),
+            text: "Provide plan".into(),
+            review_minutes: 12,
+            failure_probability: 0.2,
+            provenance: Provenance::Observed,
+        };
+        let mut events = Events::default();
+        validate_and_emit(&[item], &mut events).unwrap();
+        assert_eq!(
+            events.0,
+            vec![RequirementEvent::Accepted {
+                ids: vec!["R1".into()]
+            }]
         );
     }
 }

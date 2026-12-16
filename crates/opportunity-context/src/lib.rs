@@ -12,6 +12,24 @@ pub struct Opportunity {
     pub closes_at: String,
 }
 
+/// Domain events emitted after the opportunity aggregate accepts a command.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum OpportunityEvent {
+    /// A bounded opportunity identity entered the workspace.
+    Defined {
+        /// Stable opportunity key.
+        key: String,
+        /// Declared closing instant.
+        closes_at: String,
+    },
+}
+
+/// Outbound event port owned by the Opportunity context.
+pub trait OpportunityPort {
+    /// Publish one accepted opportunity event.
+    fn publish(&mut self, event: OpportunityEvent);
+}
+
 /// Opportunity validation failure.
 #[derive(Debug, Error, Eq, PartialEq)]
 pub enum OpportunityError {
@@ -33,6 +51,21 @@ pub fn define(key: &str, title: &str, closes_at: &str) -> Result<Opportunity, Op
     })
 }
 
+/// Define an opportunity and publish its domain event only after validation.
+pub fn define_and_emit<P: OpportunityPort>(
+    key: &str,
+    title: &str,
+    closes_at: &str,
+    port: &mut P,
+) -> Result<Opportunity, OpportunityError> {
+    let opportunity = define(key, title, closes_at)?;
+    port.publish(OpportunityEvent::Defined {
+        key: opportunity.key.clone(),
+        closes_at: opportunity.closes_at.clone(),
+    });
+    Ok(opportunity)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -42,5 +75,18 @@ mod tests {
             define("", "Bid", "2026-12-20T12:00:00Z"),
             Err(OpportunityError::Invalid)
         );
+    }
+    #[test]
+    fn accepted_definition_emits_once() {
+        #[derive(Default)]
+        struct Events(Vec<OpportunityEvent>);
+        impl OpportunityPort for Events {
+            fn publish(&mut self, event: OpportunityEvent) {
+                self.0.push(event);
+            }
+        }
+        let mut events = Events::default();
+        define_and_emit("bid-1", "Bid", "2026-12-20T12:00:00Z", &mut events).unwrap();
+        assert_eq!(events.0.len(), 1);
     }
 }

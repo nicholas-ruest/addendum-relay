@@ -1,0 +1,10 @@
+{
+  "upstream": "https://github.com/ruvnet/RuLake",
+  "revision": "c4fe056966917de91021d1f4d45c62d3fd4de94e",
+  "license": "MIT",
+  "source_paths": ["crates/core/src/bundle.rs", "crates/core/src/cache.rs"],
+  "adapted_from": ["generation-bound witness", "format version rejection", "lineage id", "cache-generation coherence"],
+  "local_extensions": ["monotonic application epoch", "parent source hash", "requirement dependency digest"],
+  "adapted_semantics": ["append-only versions", "source hash identity", "monotonic epoch", "dependency coherence", "parent lineage"],
+  "rejections": ["stale source", "epoch regression", "dependency divergence", "duplicate dependency"]
+}

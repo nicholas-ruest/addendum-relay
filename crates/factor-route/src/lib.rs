@@ -33,6 +33,29 @@ pub struct Route {
     pub supported: bool,
 }
 
+/// Events emitted by the Routing aggregate.
+#[derive(Clone, Debug, PartialEq)]
+pub enum RouteEvent {
+    /// A calibrated strategy prefix was selected.
+    Selected {
+        /// Selected calibrated strategy identities.
+        strategy_ids: Vec<String>,
+        /// Accepted held-out calibration weight.
+        calibrated_weight: f64,
+    },
+    /// Calibration declined to issue a finite route.
+    Abstained {
+        /// Stable human-readable abstention reason.
+        reason: String,
+    },
+}
+
+/// Outbound Routing context event port.
+pub trait RoutePort {
+    /// Publish one routing decision event.
+    fn publish(&mut self, event: RouteEvent);
+}
+
 /// Invalid or non-issued routing state.
 #[derive(Debug, Error, Eq, PartialEq)]
 pub enum RouteError {
@@ -309,6 +332,34 @@ pub fn route(candidates: &[Candidate], calibrated_weight: f64) -> Result<Route, 
     })
 }
 
+/// Route a calibrated strategy set and publish the selected prefix.
+pub fn route_and_emit<P: RoutePort>(
+    candidates: &[Candidate],
+    calibrated_weight: f64,
+    port: &mut P,
+) -> Result<Route, RouteError> {
+    match route(candidates, calibrated_weight) {
+        Ok(result) => {
+            port.publish(RouteEvent::Selected {
+                strategy_ids: result
+                    .actions
+                    .iter()
+                    .filter(|action| action.selected)
+                    .map(|action| action.requirement_id.clone())
+                    .collect(),
+                calibrated_weight,
+            });
+            Ok(result)
+        }
+        Err(error) => {
+            port.publish(RouteEvent::Abstained {
+                reason: error.to_string(),
+            });
+            Err(error)
+        }
+    }
+}
+
 /// Reproducible prior baseline: independence margins, marginal order, and LG depth.
 pub fn independence_route(
     candidates: &[Candidate],
@@ -471,6 +522,23 @@ mod tests {
                 .count(),
             3
         );
+    }
+    #[test]
+    fn routing_emits_selected_strategy_ids() {
+        #[derive(Default)]
+        struct Events(Vec<RouteEvent>);
+        impl RoutePort for Events {
+            fn publish(&mut self, event: RouteEvent) {
+                self.0.push(event);
+            }
+        }
+        let candidates = candidates();
+        let ordered = complementary_order(&candidates).unwrap();
+        let weight = entry_weights(&ordered)[1];
+        let mut events = Events::default();
+        let routed = route_and_emit(&candidates, weight, &mut events).unwrap();
+        assert_eq!(events.0.len(), 1);
+        assert!(routed.actions.iter().any(|action| action.selected));
     }
     #[test]
     fn factor_and_independence_orders_are_observably_different() {

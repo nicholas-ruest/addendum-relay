@@ -7,6 +7,7 @@ license.workspace = true
 [dependencies]
 contract-model = { path = "../contract-model", version = "0.1.0" }
 requirement-context = { path = "../requirement-context", version = "0.1.0" }
+receipt-context = { path = "../receipt-context", version = "0.1.0" }
 thiserror.workspace = true
 [lints]
 workspace = true

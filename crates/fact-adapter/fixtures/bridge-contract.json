@@ -1,0 +1,10 @@
+{
+  "upstream": "https://github.com/ruvnet/FACT",
+  "revision": "252d2549c9aae091eaf6595d6d6b6c2e037b8e4b",
+  "license": "MIT",
+  "source_paths": ["README.md", "src/cache/manager.py", "src/cache/resilience.py"],
+  "adapted_from": ["static cached context", "fresh live tool result", "versioned cache key", "rejection and fallback"],
+  "local_extensions": ["frozen authority conflict", "provenance event", "transaction checkpoint", "rollback"],
+  "adapted_semantics": ["static/live authority", "immutable frozen corpus", "audited live replacement", "transaction checkpoint", "rollback", "deterministic projection"],
+  "rejections": ["live over frozen", "frozen mutation", "invalid partition", "invalid rollback checkpoint"]
+}

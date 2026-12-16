@@ -7,6 +7,22 @@ fn terms(text: &str) -> BTreeSet<String> {
         .map(str::to_lowercase)
         .collect()
 }
+/// Events emitted by the ImpactGraph aggregate.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum ImpactEvent {
+    /// Explainable edges were projected for accepted inputs.
+    Connected {
+        /// Number of explainable edges.
+        edge_count: usize,
+        /// Requirement identities reached by the graph.
+        requirement_ids: Vec<String>,
+    },
+}
+/// Outbound Impact context event port.
+pub trait ImpactPort {
+    /// Publish one graph projection event.
+    fn publish(&mut self, event: ImpactEvent);
+}
 /// Build deterministic, explainable impact edges.
 #[must_use]
 pub fn connect(changes: &[Change], requirements: &[Requirement]) -> Vec<Impact> {
@@ -35,6 +51,24 @@ pub fn connect(changes: &[Change], requirements: &[Requirement]) -> Vec<Impact> 
     });
     out
 }
+/// Project impacts and publish the deterministic projection summary.
+pub fn connect_and_emit<P: ImpactPort>(
+    changes: &[Change],
+    requirements: &[Requirement],
+    port: &mut P,
+) -> Vec<Impact> {
+    let impacts = connect(changes, requirements);
+    port.publish(ImpactEvent::Connected {
+        edge_count: impacts.len(),
+        requirement_ids: impacts
+            .iter()
+            .map(|impact| impact.requirement_id.clone())
+            .collect::<BTreeSet<_>>()
+            .into_iter()
+            .collect(),
+    });
+    impacts
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -55,5 +89,35 @@ mod tests {
             provenance: Provenance::Observed,
         };
         assert_eq!(connect(&[c], &[r])[0].reasons, vec!["accessibility"]);
+    }
+    #[test]
+    fn projection_emits_edge_summary() {
+        #[derive(Default)]
+        struct Events(Vec<ImpactEvent>);
+        impl ImpactPort for Events {
+            fn publish(&mut self, event: ImpactEvent) {
+                self.0.push(event);
+            }
+        }
+        let change = Change {
+            id: "C".into(),
+            text: "Accessibility changed".into(),
+            source: "x".into(),
+            observed_at: "2026-12-15".into(),
+        };
+        let requirement = Requirement {
+            id: "R".into(),
+            text: "Accessibility plan".into(),
+            review_minutes: 1,
+            failure_probability: 0.2,
+            provenance: Provenance::Observed,
+        };
+        let mut events = Events::default();
+        let impacts = connect_and_emit(&[change], &[requirement], &mut events);
+        assert_eq!(impacts.len(), 1);
+        assert!(matches!(
+            &events.0[0],
+            ImpactEvent::Connected { edge_count: 1, .. }
+        ));
     }
 }

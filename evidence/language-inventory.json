@@ -1,12 +1,12 @@
 {
-  "rust_production": 1553,
-  "rust_tests": 509,
+  "rust_production": 2332,
+  "rust_tests": 1014,
   "typescript_presentation": 77,
-  "typescript_tests": 63,
+  "typescript_tests": 109,
   "css_presentation": 38,
   "javascript_runtime": 0,
   "generated_typescript": 702,
-  "generated_wasm_bytes": 392092,
-  "rust_share_functional_percent": 95.28,
+  "generated_wasm_bytes": 452282,
+  "rust_share_functional_percent": 96.80,
   "rust_domain_logic_percent": 100
 }

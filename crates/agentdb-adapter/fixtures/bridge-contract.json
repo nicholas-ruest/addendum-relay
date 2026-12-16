@@ -1,0 +1,10 @@
+{
+  "upstream": "https://github.com/ruvnet/agentdb",
+  "revision": "84081e21afa383f7f0849fed96c90b177ce27c8b",
+  "license": "MIT",
+  "source_paths": ["src/controllers/episode-hybrid.ts", "src/controllers/ReflexionMemory.ts"],
+  "adapted_from": ["bounded hybrid fusion", "episodic outcome", "failure filtering", "time-window filtering"],
+  "local_extensions": ["tag IDF score", "append-order half-life", "miss confidence"],
+  "adapted_semantics": ["episodic index", "hybrid retrieval", "inverse frequency", "recency decay", "outcome confidence", "explainable ranking"],
+  "rejections": ["duplicate episode", "invalid policy", "empty query", "oversized tag set"]
+}

@@ -15,6 +15,7 @@ name = "agentdb-adapter"
 version = "0.1.0"
 dependencies = [
  "serde",
+ "thiserror",
 ]
 
 [[package]]
@@ -265,6 +266,7 @@ name = "portfolio-context"
 version = "0.1.0"
 dependencies = [
  "contract-model",
+ "receipt-context",
  "requirement-context",
  "thiserror",
 ]
@@ -317,6 +319,7 @@ name = "rulake-adapter"
 version = "0.1.0"
 dependencies = [
  "serde",
+ "sha2",
  "thiserror",
 ]
 

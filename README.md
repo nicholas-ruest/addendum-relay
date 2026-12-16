@@ -2,7 +2,7 @@
 
 **A local-first tender change-review planner for proposal teams who need to know which answers must be reopened after an addendum—and why.**
 
-An addendum can move a closing time, extend a pricing-validity promise, or tighten an incident commitment. Addendum Relay turns those observed changes into an interactive impact constellation, then uses a bounded correlation-aware route to order the smallest supported set of draft answers for review. Invalid imports preserve the last accepted workspace. All tender data stays in the browser.
+An addendum can move a closing time, extend a pricing-validity promise, or tighten an incident commitment. Addendum Relay turns those observed changes into an interactive impact constellation, then uses a bounded correlation-aware detector route to order an evidence-backed set of draft answers for review. Invalid imports preserve the last accepted workspace. All tender data stays in the browser.
 
 > Current status: production-shaped local build. Publication, hosted CI, and the public demo are separate gates and are not implied by this README.
 
@@ -18,11 +18,11 @@ An addendum can move a closing time, extend a pricing-validity promise, or tight
 
 | Official project | Maintainer | License | Pinned exact revision | Concrete role | Executed location | Success / rejection path | Capability lost if removed |
 |---|---|---|---|---|---|---|---|
-| [RuLake](https://github.com/ruvnet/RuLake) | Ruvnet | MIT source license | `c4fe056966917de91021d1f4d45c62d3fd4de94e` | Source-hash + epoch lease prevents stale impact reuse | `crates/rulake-adapter`, called by `application::analyze` | Matching lease reads; stale epoch rejects | A route could silently survive a newer accepted addendum |
-| [AgentDB](https://github.com/ruvnet/agentdb) | Ruvnet | MIT | `84081e21afa383f7f0849fed96c90b177ce27c8b` | Bounded advisory retrieval of prior miss families | `crates/agentdb-adapter`, called by `application::analyze` | Jaccard-nearest episode ranks; no overlap returns none | Prior recurring miss patterns cannot influence review order |
-| [FACT](https://github.com/ruvnet/FACT) | Ruvnet | MIT | `252d2549c9aae091eaf6595d6d6c2e037b8e4b` | Separates frozen solicitation facts from live clarifications | `crates/fact-adapter`, called by `application::analyze` | New live fact inserts; overwrite of frozen identity rejects | Live clarifications could erase the original source basis |
+| [RuLake](https://github.com/ruvnet/RuLake) | Ruvnet | MIT source license | `c4fe056966917de91021d1f4d45c62d3fd4de94e` | Multi-version coherence with source identity, dependency digest, and parent lineage | `crates/rulake-adapter`, called by `application::analyze` | Exact version resolves; stale, regressed, or divergent projections reject | A route could silently survive a newer accepted addendum |
+| [AgentDB](https://github.com/ruvnet/agentdb) | Ruvnet | MIT | `84081e21afa383f7f0849fed96c90b177ce27c8b` | Explainable hybrid episodic retrieval | `crates/agentdb-adapter`, called by `application::analyze` | Lexical + IDF + recency + outcome-confidence ranking; malformed indexes reject | Prior recurring miss patterns cannot influence review order |
+| [FACT](https://github.com/ruvnet/FACT) | Ruvnet | MIT | `252d2549c9aae091eaf6595d6d6b6c2e037b8e4b` | Transactional frozen/live fact authority with audit and rollback | `crates/fact-adapter`, called by `application::analyze` | Frozen and live facts merge deterministically; authority conflicts reject | Live clarifications could erase the original source basis |
 
-These are executed product roles, not logos or unused dependencies. The integration adapters deliberately implement only the bounded semantics named above; they are not claimed to be drop-in equivalents of the complete upstream systems.
+These are executed product roles, not logos or unused dependencies. The integration adapters deliberately implement only the bounded semantics named above; they are not claimed to be drop-in equivalents of the complete upstream systems. Exact source-derived paths, pinned fixtures, removal ablations, and replacement/rollback contracts are documented in [`docs/ruvnet-bridges.md`](docs/ruvnet-bridges.md).
 
 ![Addendum impact wave](assets/impact-wave.svg)
 
@@ -119,7 +119,7 @@ User-outcome traceability:
 | Outcome | Contexts | ADRs | Crates | Tests/evidence |
 |---|---|---|---|---|
 | See what changed and why | Addenda, Impact, Evidence | 0004, 0005, 0007, 0008 | `html-boundary`, `addendum-context`, `impact-context`, `echarts-contract` | extraction rejection, edge reasons, desktop/mobile graph |
-| Review the smallest supported set | Routing, Requirements | 0009, 0010, 0012, 0018 | `factor-route`, `conformal-calibration`, `agentdb-adapter` | 36-fixture held-out benchmark |
+| Review a calibrated detector-derived set | Routing, Requirements | 0009, 0010, 0012, 0018 | `factor-route`, `conformal-calibration`, `agentdb-adapter` | 36-fixture held-out benchmark |
 | Edit without erasing accepted work | Answers, Review | 0006, 0014, 0015 | `answer-context`, `lexical-contract`, `review-context` | revision, hostile snapshot, restart journeys |
 | Preserve source identity and state | Evidence, Persistence, Receipts | 0011, 0013, 0016, 0017 | `rulake-adapter`, `fact-adapter`, `snapshot-context`, `receipt-context` | stale lease, frozen overwrite, replay tests |
 

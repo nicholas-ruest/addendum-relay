@@ -240,3 +240,25 @@ fn main() {
         serde_json::to_string_pretty(&metrics).expect("metrics serialize")
     );
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sealed_fixture_counts_are_fixed() {
+        let fixtures = sealed_fixtures();
+        assert_eq!(fixtures.len(), 12);
+        assert!(fixtures.iter().all(|fixture| {
+            fixture.factor_first_zero_loss_depth <= 4
+                && fixture.independence_first_zero_loss_depth <= 4
+        }));
+        assert_eq!(
+            fixtures
+                .iter()
+                .filter(|fixture| fixture.factor_first_zero_loss_depth > 0)
+                .count(),
+            3
+        );
+    }
+}

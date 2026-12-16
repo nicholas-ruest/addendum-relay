@@ -11,15 +11,15 @@
   {"crate":"receipt-context","responsibility":"deterministic decision identity","test":"receipts_are_deterministic"},
   {"crate":"snapshot-context","responsibility":"versioned validated import and export","test":"malformed_import_is_rejected"},
   {"crate":"conformal-calibration","responsibility":"finite-sample calibration adjustment","test":"rank_is_finite_sample_correct"},
-  {"crate":"factor-route","responsibility":"correlation-aware costed review routing","test":"high_risk_sections_are_selected"},
+  {"crate":"factor-route","responsibility":"correlation-aware costed review routing","test":"exact_entry_weight_selects_the_declared_depth"},
   {"crate":"text-fingerprint","responsibility":"normalized source identity","test":"whitespace_does_not_change_identity"},
   {"crate":"html-boundary","responsibility":"Readability output anti-corruption boundary","test":"script_payload_is_rejected"},
   {"crate":"lexical-contract","responsibility":"stable editor block identities","test":"duplicate_block_ids_fail"},
   {"crate":"echarts-contract","responsibility":"typed impact graph projection","test":"projection_deduplicates_nodes"},
-  {"crate":"rulake-adapter","responsibility":"source and epoch cache coherence","test":"stale_epoch_is_rejected"},
-  {"crate":"agentdb-adapter","responsibility":"bounded advisory episode retrieval","test":"retrieval_is_advisory_and_ranked"},
-  {"crate":"fact-adapter","responsibility":"frozen and live fact partitioning","test":"live_cannot_replace_frozen"},
+  {"crate":"rulake-adapter","responsibility":"append-only source versions, lineage, and dependency coherence","test":"append_builds_parent_lineage_and_normalizes_dependencies"},
+  {"crate":"agentdb-adapter","responsibility":"hybrid episodic retrieval with decay and outcome confidence","test":"hybrid_retrieval_explains_and_ranks_prior_misses"},
+  {"crate":"fact-adapter","responsibility":"transactional frozen/live authority with conflicts and rollback","test":"live_replacement_is_audited_and_rollback_restores_prior_value"},
   {"crate":"application","responsibility":"cross-context use-case composition","test":"seed_route_is_supported_and_receipted"},
-  {"crate":"wasm-api","responsibility":"generated browser transport boundary","test":"exercised by production build and browser journeys"},
-  {"crate":"benchmark-cli","responsibility":"sealed held-out frontier evaluation","test":"fixed validation threshold assertions"}
+  {"crate":"wasm-api","responsibility":"generated browser transport boundary","test":"browser_boundary_exports_all_commands"},
+  {"crate":"benchmark-cli","responsibility":"sealed held-out frontier evaluation","test":"sealed_fixture_counts_are_fixed"}
 ]

@@ -70,3 +70,26 @@ pub fn export_snapshot(value: JsValue) -> Result<String, JsValue> {
     let workspace: Workspace = serde_wasm_bindgen::from_value(value).map_err(js_error)?;
     application::export_snapshot(&workspace).map_err(js_error)
 }
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn browser_boundary_exports_all_commands() {
+        let source = include_str!("lib.rs");
+        for command in [
+            "seed_workspace",
+            "analyze_workspace",
+            "graph_for",
+            "accept_extracted",
+            "accept_import",
+            "revise_answer",
+            "import_snapshot",
+            "export_snapshot",
+        ] {
+            assert!(
+                source.contains(&format!("pub fn {command}")),
+                "missing browser command: {command}"
+            );
+        }
+    }
+}
