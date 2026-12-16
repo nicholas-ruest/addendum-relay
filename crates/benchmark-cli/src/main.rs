@@ -1,7 +1,7 @@
 //! Preregistered authored synthetic benchmark for redundant impact-detection strategies.
 use factor_route::{CalibrationCase, Candidate};
 use serde::{Deserialize, Serialize};
-use std::{collections::BTreeSet, time::Instant};
+use std::collections::BTreeSet;
 
 #[derive(Deserialize)]
 struct SealedFixture {
@@ -28,7 +28,6 @@ struct Metrics {
     baseline_median_minutes: u32,
     minutes_reduction: f64,
     abstentions: usize,
-    candidate_runtime_micros: u128,
     calibrated_weight: f64,
     example_selected_strategies: Vec<String>,
     factor_order: Vec<String>,
@@ -138,7 +137,6 @@ fn main() {
     let mut false_safe = 0;
     let mut replay_mismatches = 0;
     let mut abstentions = 0;
-    let started = Instant::now();
     let mut example_selected_strategies = Vec::new();
     for seed in 100..136 {
         let candidates = strategies(seed);
@@ -200,7 +198,6 @@ fn main() {
                     .sum::<u32>(),
         );
     }
-    let elapsed = started.elapsed().as_micros();
     let candidate_median = median(&mut candidate_minutes);
     let baseline_median = median(&mut baseline_costs);
     let metrics = Metrics {
@@ -221,7 +218,6 @@ fn main() {
         baseline_median_minutes: baseline_median,
         minutes_reduction: 1.0 - f64::from(candidate_median) / f64::from(baseline_median),
         abstentions,
-        candidate_runtime_micros: elapsed,
         calibrated_weight: weight,
         example_selected_strategies,
         factor_order: factor_route::complementary_order(&strategies(100))
